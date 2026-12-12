@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2878e8"><title>دفتر سيارتي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--green:#2878e8;--green2:#eaf3ff;--ink:#1d2b45;--muted:#71809a;--bg:#f3f7ff;--line:#e3eaf7;--white:#fff;--amber:#fff4d9;--red:#ffebeb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#e4f1ff 0,transparent 32%),var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(120deg,#1556b8,#3998f2);color:white;padding:23px max(16px,calc((100% - 1100px)/2));box-shadow:0 8px 24px #1556b833;border-radius:0 0 25px 25px;}
+header h1{margin:0 0 5px;font-size:24px}header p{margin:0;color:#d9eeea;font-size:13px}
+main{max-width:1100px;margin:auto;padding:16px}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+select,input,textarea,button{font:inherit}select,input,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}
+button{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(135deg,#2878e8,#49a7f6);color:white;cursor:pointer;font-weight:bold;box-shadow:0 4px 10px #2878e833}
+button.secondary{background:#eaf3ff;color:#2465b7;box-shadow:none}button.danger{background:#a93c3c;box-shadow:none}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:12px}.tabs button{white-space:nowrap}.tabs button.active{background:linear-gradient(135deg,#174fba,#2878e8)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:17px;border:1px solid #e6edfa;box-shadow:0 8px 22px #3565a014,0 2px 5px #3565a00b;margin-bottom:13px}
+.card h3{margin:0 0 12px;font-size:16px}.metric{font-size:24px;font-weight:bold;margin-top:7px}.muted{color:var(--muted);font-size:12px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 5px}
+.field.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.item{border:1px solid var(--line);border-radius:15px;padding:13px;margin:9px 0;background:linear-gradient(120deg,#fff,#f8fbff)}.item strong{display:block;margin-bottom:5px}
+.part-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;margin:8px 0 14px}.part-choice{background:#f6f9ff;border:1px solid #e2eafa;border-radius:16px;padding:10px 5px;text-align:center;color:var(--ink);box-shadow:0 4px 9px #315d9914;cursor:pointer}.part-choice .emoji{font-size:34px;display:block;filter:drop-shadow(0 5px 3px #253c5a38);transform:perspective(80px) rotateX(5deg)}.part-choice.selected{outline:3px solid #72b5ff;background:#e8f3ff}.part-choice small{font-size:11px}.badge{display:inline-block;border-radius:30px;padding:4px 9px;background:var(--green2);color:var(--green);font-size:11px}
+.warn{background:var(--amber);padding:11px;border-radius:10px;margin:7px 0}.late{background:var(--red)}
+.hidden{display:none!important}.empty{text-align:center;padding:25px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(min-width:800px){main{padding:22px}}
+</style></head>
+<body>
+<header><h1>🚘 دفتر سيارتي</h1><p>إدارة ومتابعة صيانة العربيتين بكل سهولة</p></header>
+<main>
+<div class="top">
+ <div style="min-width:220px;flex:1"><label class="muted">العربية الحالية</label><select id="carSelect"></select></div>
+ <div class="row" style="flex:0 0 auto"><button class="secondary" id="editCar">بيانات العربية</button><button class="secondary" id="backupBtn">نسخ احتياطي</button><button class="secondary" id="restoreBtn">استعادة</button><input id="restoreFile" type="file" accept="application/json" class="hidden"></div>
+</div>
+<div class="tabs" id="tabs">
+<button class="active" data-tab="home">الرئيسية</button><button data-tab="maintenance">الصيانة</button><button data-tab="parts">قطع الغيار</button><button data-tab="fuel">البنزين</button><button data-tab="reminders">المواعيد</button><button data-tab="places">مراكز الصيانة</button><button data-tab="reports">التقارير</button>
+</div>
+<section id="home" class="page"></section>
+<section id="maintenance" class="page hidden"></section>
+<section id="parts" class="page hidden"></section>
+<section id="fuel" class="page hidden"></section>
+<section id="reminders" class="page hidden"></section>
+<section id="places" class="page hidden"></section>
+<section id="reports" class="page hidden"></section>
+<footer>دفتر سيارتي · البيانات محفوظة محلياً على هذا الجهاز</footer>
+</main>
+<div id="modal" class="hidden"></div>
+<script>
+const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10), money=n=>(Number(n)||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م';
+const blank=()=>({cars:[{id:'car1',name:'سيارتي',make:'بروتون',model:'برسونا',year:'2011',odo:''},{id:'car2',name:'سيارة سارة',make:'بروتون',model:'ساجا',year:'2025',odo:''}],active:'car1',maintenance:[],parts:[],fuel:[],reminders:[],places:[]});
+let db;try{db=JSON.parse(localStorage.getItem('daftarSayarti')||'null')||blank()}catch{db=blank()}
+function save(){localStorage.setItem('daftarSayarti',JSON.stringify(db))}
+function car(){return db.cars.find(c=>c.id===db.active)||db.cars[0]}
+function records(type){return db[type].filter(x=>x.carId===car().id).sort((a,b)=>(b.date||'').localeCompare(a.date||''))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function field(label,name,type='text',value='',required=false){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value)}" ${required?'required':''}></div>`}
+function textarea(label,name,value=''){return `<div class="field full"><label>${label}</label><textarea name="${name}" rows="2">${esc(value)}</textarea></div>`}
+function formBox(title,fields,buttonLabel='حفظ'){return `<div class="card"><h3>${title}</h3><form class="formgrid" id="entryForm">${fields}<div class="field full actions"><button>${buttonLabel}</button></div></form></div>`}
+function bindForm(fn){$('entryForm').onsubmit=e=>{e.preventDefault();fn(Object.fromEntries(new FormData(e.target)));save();render()}}
+function list(items,formatter,empty='لا توجد سجلات حتى الآن'){return items.length?items.map(x=>`<div class="item">${formatter(x)}<div class="actions"><button class="danger" onclick="delRecord('${x.type}','${x.id}')">حذف</button></div></div>`).join(''):`<div class="empty">${empty}</div>`}
+window.delRecord=(type,id)=>{if(confirm('تأكيد حذف هذا السجل؟')){db[type]=db[type].filter(x=>x.id!==id);save();render()}}
+function setTab(tab){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==tab));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab))}
+$('tabs').onclick=e=>{let b=e.target.closest('button[data-tab]');if(b)setTab(b.dataset.tab)};
+$('carSelect').onchange=e=>{db.active=e.target.value;save();render()};
+$('editCar').onclick=()=>carEditor();
+function carEditor(){let c=car();$('modal').classList.remove('hidden');$('modal').innerHTML=`<div style="position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:15px;z-index:5"><div class="card" style="width:min(520px,100%)"><h3>بيانات العربية</h3><form id="carForm" class="formgrid">${field('اسم العربية','name','text',c.name,true)}${field('الماركة','make','text',c.make)}${field('الموديل','model','text',c.model)}${field('سنة الصنع','year','number',c.year)}${field('قراءة العداد الحالية (كم) اختياري','odo','number',c.odo)}<div class="field full actions"><button>حفظ</button><button type="button" class="secondary" id="closeModal">إغلاق</button></div></form></div></div>`;$('closeModal').onclick=()=>$('modal').classList.add('hidden');$('carForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));Object.assign(c,d,{odo:d.odo===''?'':Number(d.odo)});save();$('modal').classList.add('hidden');render()}}
+function render(){let s=$('carSelect');s.innerHTML=db.cars.map(c=>`<option value="${c.id}" ${c.id===db.active?'selected':''}>${esc(c.name)} ${c.make?'· '+esc(c.make):''}</option>`).join('');home();maintenance();parts();fuel();reminders();places();reports()}
+function home(){let c=car(),m=records('maintenance'),p=records('parts'),f=records('fuel'),cost=[...m,...p,...f].reduce((a,x)=>a+(+x.cost||0),0),next=db.reminders.filter(x=>x.carId===c.id);$('home').innerHTML=`<div class="card"><h3>${esc(c.name)}</h3><div class="muted">${esc([c.make,c.model,c.year].filter(Boolean).join(' · ')||'أكمل بيانات العربية من زر بيانات العربية')}</div><div class="row"><div><div class="muted">قراءة العداد</div><div class="metric">${c.odo!==''&&c.odo!=null?Number(c.odo).toLocaleString('ar-EG')+' كم':'لم يتم إدخال القراءة بعد'}</div></div><div><div class="muted">إجمالي المصروفات المسجلة</div><div class="metric">${money(cost)}</div></div></div></div><div class="grid"><div class="card"><div class="muted">عمليات الصيانة</div><div class="metric">${m.length}</div></div><div class="card"><div class="muted">قطع الغيار</div><div class="metric">${p.length}</div></div><div class="card"><div class="muted">تفويلات البنزين</div><div class="metric">${f.length}</div></div><div class="card"><div class="muted">مواعيد المتابعة</div><div class="metric">${next.length}</div></div></div><div class="card"><h3>أقرب المواعيد</h3>${next.slice(0,4).map(x=>`<div class="warn">${esc(x.title)} · ${x.dueDate||'بدون تاريخ'} ${x.dueOdo?'· عند '+x.dueOdo+' كم':''}</div>`).join('')||'<div class="empty">لم تضف مواعيد بعد. أضف القطع أو مواعيد الصيانة لمتابعتها.</div>'}</div>`}
+function maintenance(){$('maintenance').innerHTML=formBox('تسجيل صيانة',field('نوع الصيانة','title','text','',true)+field('التاريخ','date','date',today(),true)+field('قراءة العداد (كم)','odo','number')+field('التكلفة الإجمالية','cost','number')+field('مكان الصيانة','place')+textarea('تفاصيل وملاحظات','notes'))+`<div class="card"><h3>سجل الصيانة</h3>${list(records('maintenance'),x=>`<strong>${esc(x.title)}</strong><span class="muted">${x.date} · ${x.odo||'عداد غير مسجل'} كم · ${money(x.cost)}</span><div>${esc(x.place)} ${esc(x.notes)}</div>` )}</div>`;bindForm(d=>db.maintenance.push({...d,id:crypto.randomUUID(),type:'maintenance',carId:car().id,cost:+d.cost||0,odo:d.odo===''?'':+d.odo}))}
+function parts(){
+ const choices=[['زيت المحرك','🛢️'],['فلتر الزيت','⚙️'],['فلتر الهواء','🌬️'],['البوجيهات','🔩'],['تيل الفرامل','🛑'],['البطارية','🔋'],['الإطارات','🛞'],['السيور','〰️'],['المساعدين','🚘'],['جلب العفشة','🧩'],['فلتر التكييف','❄️'],['مياه التبريد','💧'],['زيت الفتيس','🧴'],['طقم الدبرياج','🔧'],['قطعة أخرى','➕']];
+ $('parts').innerHTML=`<div class="card"><h3>اختار قطعة الغيار</h3><div class="muted">اضغط على صورة القطعة، ثم سجّل بيانات الشراء أو التركيب.</div><div class="part-picker">${choices.map(([n,ic])=>`<button type="button" class="part-choice" data-part="${n}"><span class="emoji">${ic}</span><small>${n}</small></button>`).join('')}</div><form class="formgrid" id="entryForm">${field('اسم القطعة','title','text','',true)}${field('الشركة / النوع','brand')}${field('تاريخ الشراء أو التركيب','date','date',today())}${field('قراءة العداد وقت التركيب (اختياري)','odo','number')}${field('سعر القطعة','cost','number')}${field('مكان الشراء','shop')}${field('موعد التغيير القادم (تاريخ)','dueDate','date')}${field('التغيير القادم عند (كم)','dueOdo','number')}${textarea('ملاحظات','notes')}<div class="field full actions"><button>حفظ القطعة</button></div></form></div><div class="card"><h3>قطع الغيار المسجلة</h3>${list(records('parts'),x=>`<strong>${esc(x.icon||'🔧')} ${esc(x.title)} <span class="badge">${esc(x.brand)}</span></strong><span class="muted">${x.date} · ${x.odo||'العداد غير مسجل'} كم · ${money(x.cost)}</span><div>شراء: ${esc(x.shop)} · القادم: ${x.dueDate||'غير محدد'} ${x.dueOdo?' / '+x.dueOdo+' كم':''}</div><div>${esc(x.notes)}</div>`)}</div>`;
+ document.querySelectorAll('.part-choice').forEach(b=>b.onclick=()=>{document.querySelectorAll('.part-choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('entryForm').elements.title.value=b.dataset.part;});
+ bindForm(d=>{let selected=document.querySelector('.part-choice.selected');let icon=selected?selected.querySelector('.emoji').textContent:'🔧';let x={...d,icon,id:crypto.randomUUID(),type:'parts',carId:car().id,cost:+d.cost||0,odo:d.odo===''?'':+d.odo,dueOdo:+d.dueOdo||0};db.parts.push(x);if(x.dueDate||x.dueOdo)db.reminders.push({id:crypto.randomUUID(),carId:car().id,title:'متابعة: '+x.title,dueDate:x.dueDate,dueOdo:x.dueOdo})})
+}
+function fuel(){$('fuel').innerHTML=formBox('تسجيل تموين بنزين',field('التاريخ','date','date',today(),true)+field('قراءة العداد (كم)','odo','number','',true)+field('عدد اللترات','liters','number','',true)+field('سعر اللتر','price','number')+field('الإجمالي المدفوع','cost','number')+field('محطة البنزين','station')+`<div class="field"><label>نوع البنزين</label><select name="grade"><option>92</option><option>95</option><option>80</option><option>أخرى</option></select></div>`+`<div class="field"><label>نوع التفويلة</label><select name="full"><option value="كاملة">كاملة</option><option value="جزئية">جزئية</option></select></div>`)+`<div class="card"><h3>سجل البنزين</h3>${list(records('fuel'),x=>`<strong>${x.liters} لتر · ${money(x.cost)}</strong><span class="muted">${x.date} · العداد ${x.odo} كم · ${x.grade} · ${x.full}</span><div>${esc(x.station)}</div>` )}</div>`;bindForm(d=>db.fuel.push({...d,id:crypto.randomUUID(),type:'fuel',carId:car().id,cost:+d.cost||0,odo:d.odo===''?'':+d.odo,liters:+d.liters||0,price:+d.price||0}))}
+function reminders(){$('reminders').innerHTML=formBox('إضافة موعد صيانة',field('اسم الصيانة أو القطعة','title','text','',true)+field('التاريخ المستهدف','dueDate','date')+field('قراءة العداد المستهدفة (كم)','dueOdo','number')+field('قراءة العداد الحالية','currentOdo','number')+textarea('ملاحظات','notes'))+`<div class="card"><h3>المواعيد والتنبيهات</h3>${list(records('reminders'),x=>{let overdue=x.dueDate&&x.dueDate<today();return `<strong>${esc(x.title)} ${overdue?'<span class="badge" style="background:#ffebeb;color:#a33">متأخر</span>':''}</strong><span class="muted">التاريخ: ${x.dueDate||'غير محدد'} · العداد: ${x.dueOdo||'غير محدد'} كم</span><div>${esc(x.notes)}</div>`})}</div>`;bindForm(d=>db.reminders.push({...d,id:crypto.randomUUID(),type:'reminders',carId:car().id,dueOdo:+d.dueOdo||0}))}
+function places(){$('places').innerHTML=formBox('إضافة مركز صيانة أو محل',field('اسم المكان','name','text','',true)+field('نوع الخدمة','service')+field('رقم التليفون','phone','tel')+field('العنوان','address')+textarea('تقييمك وملاحظاتك','notes'))+`<div class="card"><h3>الأماكن المسجلة</h3>${list(records('places'),x=>`<strong>${esc(x.name)}</strong><span class="muted">${esc(x.service)} · ${esc(x.phone)}</span><div>${esc(x.address)}<br>${esc(x.notes)}</div>`)}</div>`;bindForm(d=>db.places.push({...d,id:crypto.randomUUID(),type:'places',carId:car().id,date:today()}))}
+function reports(){let m=records('maintenance'),p=records('parts'),f=records('fuel'),sum=a=>a.reduce((v,x)=>v+(+x.cost||0),0);$('reports').innerHTML=`<div class="card"><h3>ملخص المصروفات · ${esc(car().name)}</h3><div class="grid"><div><div class="muted">الصيانة</div><div class="metric">${money(sum(m))}</div></div><div><div class="muted">قطع الغيار</div><div class="metric">${money(sum(p))}</div></div><div><div class="muted">البنزين</div><div class="metric">${money(sum(f))}</div></div><div><div class="muted">الإجمالي</div><div class="metric">${money(sum([...m,...p,...f]))}</div></div></div><p class="muted">الأرقام مبنية على السجلات التي أدخلتها فقط.</p><button onclick="exportCSV()">تصدير السجلات CSV</button></div>`}
+window.exportCSV=()=>{let all=['maintenance','parts','fuel','reminders','places'].flatMap(t=>db[t].filter(x=>x.carId===car().id).map(x=>({القسم:t,...x})));let keys=[...new Set(all.flatMap(x=>Object.keys(x)))];let csv='\ufeff'+[keys.join(','),...all.map(x=>keys.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'سجلات-'+car().name+'.csv')};
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$('backupBtn').onclick=()=>download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'نسخة-دفتر-سيارتي-'+today()+'.json');
+$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!d.cars||!Array.isArray(d.maintenance))throw Error();if(confirm('سيتم استبدال البيانات الحالية بالنسخة المختارة. هل تريد المتابعة؟')){db=d;save();render();alert('تمت استعادة النسخة.')}}catch{alert('الملف غير صالح أو ليس نسخة من دفتر سيارتي.')}e.target.value=''};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script></body></html>
