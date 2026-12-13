@@ -12,19 +12,19 @@
   "theme_color": "#1476d4",
   "icons": [
     {
-      "src": "icons/proton-192.png",
+      "src": "proton-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/proton-512.png",
+      "src": "proton-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/proton-maskable-512.png",
+      "src": "proton-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
