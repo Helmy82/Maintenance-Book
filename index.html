@@ -52,13 +52,13 @@ header .sub{font-size:10px;line-height:1.2;margin-top:2px}
 .bottom-nav button{padding:4px 1px 3px;gap:2px;font-size:9px;transition:transform .16s ease,color .16s ease;background:transparent}
 .bottom-nav button .nav-ico{width:28px;height:28px;border-radius:10px;transition:transform .16s ease,box-shadow .16s ease}
 .bottom-nav button svg{width:18px;height:18px}
-.bottom-nav button:nth-child(1) .nav-ico{background:#e4f1ff;color:#147bd1}
-.bottom-nav button:nth-child(2) .nav-ico{background:#e2f8ed;color:#07965a}
-.bottom-nav button:nth-child(3) .nav-ico{background:#fff0d9;color:#e28a08}
-.bottom-nav button:nth-child(4) .nav-ico{background:#f2e8ff;color:#8a45d3}
+.bottom-nav button:nth-child(1) .nav-ico{background:linear-gradient(145deg,#39a9ff,#0873d1);color:#fff}
+.bottom-nav button:nth-child(2) .nav-ico{background:linear-gradient(145deg,#39d99a,#07965a);color:#fff}
+.bottom-nav button:nth-child(3) .nav-ico{background:linear-gradient(145deg,#ffc45b,#ed8500);color:#fff}
+.bottom-nav button:nth-child(4) .nav-ico{background:linear-gradient(145deg,#bd83ff,#7738c9);color:#fff}
 .bottom-nav button.active .nav-ico{box-shadow:0 3px 9px #203b5a25}
 .bottom-nav button:active{transform:scale(1.5);z-index:2}
-.bottom-nav button:active .nav-ico{box-shadow:0 5px 14px #203b5a35}
+.bottom-nav button:active .nav-ico,.bottom-nav button.active .nav-ico{border-radius:50%;transform:scale(1.08);box-shadow:0 5px 14px #203b5a35;outline:2px solid #ffffff;outline-offset:1px}
 .more-menu{bottom:calc(56px + env(safe-area-inset-bottom))}
 body.has-bottom-nav main.wrap{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 @media(max-width:650px){
@@ -67,15 +67,15 @@ body.has-bottom-nav main.wrap{padding-bottom:calc(70px + env(safe-area-inset-bot
  header .sub{font-size:9px;line-height:1.15;margin-top:1px}
  .brand-car{font-size:15px}
  main.wrap{padding-left:10px;padding-right:10px}
- #home .vehicle-grid{grid-template-columns:minmax(0,1fr);gap:8px;margin:7px 0 5px}
- #home .vehicle-card{padding:7px 10px;border-radius:16px;min-width:0;display:flex;flex-direction:column;align-items:center}
- #home .vehicle-photo{height:clamp(112px,29vw,145px);width:100%;max-width:330px;object-fit:contain;display:block}
- #home .vehicle-card strong{font-size:clamp(14px,3.8vw,17px);margin:4px 0 2px;line-height:1.25}
+ #home .vehicle-grid{grid-template-columns:minmax(0,1fr);gap:6px;margin:5px 0 4px}
+ #home .vehicle-card{padding:6px 9px;border-radius:17px;min-width:0;display:flex;flex-direction:column;align-items:center}
+ #home .vehicle-photo{height:clamp(145px,37vw,170px);width:100%;max-width:370px;object-fit:contain;display:block}
+ #home .vehicle-card strong{font-size:clamp(15px,4vw,18px);margin:3px 0 1px;line-height:1.2}
  #home .vehicle-card small{font-size:10px;line-height:1.25;display:block}
  #home .notice{font-size:10px;padding:6px 9px;margin:5px 0}
  .bottom-nav{padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
  .bottom-nav button{font-size:8px}
- .bottom-nav button .nav-ico{width:25px;height:25px;border-radius:8px}
+ .bottom-nav button .nav-ico{width:27px;height:27px;border-radius:50%}
  .bottom-nav button svg{width:16px;height:16px}
 }
 @media(min-width:900px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100% - 30px));border:1px solid #dce8f6;border-bottom:0;border-radius:16px 16px 0 0}}
