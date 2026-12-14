@@ -40,7 +40,38 @@
 .bottom-nav{display:none;position:fixed;z-index:1000;bottom:0;left:0;right:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid #dce8f6;box-shadow:0 -8px 28px #203b5a20;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .bottom-nav.visible{display:grid}.bottom-nav button{padding:7px 2px 5px;border-radius:14px;background:transparent;box-shadow:none;color:#718096;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;font-size:10px}.bottom-nav button .nav-ico{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:#edf4fb}.bottom-nav button svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}.bottom-nav button.active{color:#126fc1;background:#eef7ff}.bottom-nav button.active .nav-ico{background:linear-gradient(145deg,#d8edff,#a9d5ff);box-shadow:0 4px 10px #147bd133}
 .more-menu{display:none;position:fixed;z-index:1001;bottom:calc(76px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:520px;margin:auto;padding:12px;background:#fff;border:1px solid #dce8f6;border-radius:20px;box-shadow:0 12px 40px #203b5a30;grid-template-columns:repeat(3,1fr);gap:8px}.more-menu.visible{display:grid}.more-menu button{white-space:normal;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 6px;background:#f3f8fd;color:#28435f;font-size:12px}.more-menu button svg{width:20px;height:20px;stroke:#1678bd;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}body.has-bottom-nav main.wrap{padding-bottom:calc(105px + env(safe-area-inset-bottom))}
-@media(min-width:900px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(720px,calc(100% - 30px));border:1px solid #dce8f6;border-bottom:0;border-radius:20px 20px 0 0}}
+/* Compact home cards and colorful, compact navigation */
+.vehicle-grid{gap:12px;margin:14px 0 10px}
+.vehicle-card{padding:12px;border-radius:20px}
+.bottom-nav{padding:5px 8px calc(5px + env(safe-area-inset-bottom));gap:2px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.bottom-nav button{padding:4px 1px 3px;gap:2px;font-size:9px;transition:transform .16s ease,color .16s ease;background:transparent}
+.bottom-nav button .nav-ico{width:28px;height:28px;border-radius:10px;transition:transform .16s ease,box-shadow .16s ease}
+.bottom-nav button svg{width:18px;height:18px}
+.bottom-nav button:nth-child(1) .nav-ico{background:#e4f1ff;color:#147bd1}
+.bottom-nav button:nth-child(2) .nav-ico{background:#e2f8ed;color:#07965a}
+.bottom-nav button:nth-child(3) .nav-ico{background:#fff0d9;color:#e28a08}
+.bottom-nav button:nth-child(4) .nav-ico{background:#f2e8ff;color:#8a45d3}
+.bottom-nav button.active .nav-ico{box-shadow:0 3px 9px #203b5a25}
+.bottom-nav button:active{transform:scale(1.5);z-index:2}
+.bottom-nav button:active .nav-ico{box-shadow:0 5px 14px #203b5a35}
+.more-menu{bottom:calc(56px + env(safe-area-inset-bottom))}
+body.has-bottom-nav main.wrap{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+@media(max-width:650px){
+ header{padding:11px 12px;border-radius:0 0 18px 18px}
+ h1{font-size:20px}.sub{font-size:11px}
+ main.wrap{padding-left:10px;padding-right:10px}
+ #home .vehicle-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 8px}
+ #home .vehicle-card{padding:8px 5px;border-radius:15px;min-width:0}
+ #home .vehicle-photo{height:clamp(76px,23vw,112px);max-width:100%}
+ #home .vehicle-card strong{font-size:clamp(11px,3.2vw,14px);margin:6px 0 3px;line-height:1.35}
+ #home .vehicle-card small{font-size:9px;line-height:1.35;display:block}
+ #home .notice{font-size:10px;padding:7px 9px;margin:6px 0}
+ .bottom-nav{padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+ .bottom-nav button{font-size:8px}
+ .bottom-nav button .nav-ico{width:25px;height:25px;border-radius:8px}
+ .bottom-nav button svg{width:16px;height:16px}
+}
+@media(min-width:900px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100% - 30px));border:1px solid #dce8f6;border-bottom:0;border-radius:16px 16px 0 0}}
 </style></head><body>
 <header><div class="wrap top"><div><h1><span data-icon="car" class="brand-car"></span> دفتر سيارتي</h1><div class="sub">تابع الصيانة والوقود لكل سيارة في سجل مستقل</div></div></div></header>
 <main class="wrap">
