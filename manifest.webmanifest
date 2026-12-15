@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "دفتر سيارتي",
+  "short_name": "سيارتي",
+  "description": "متابعة صيانة السيارات والوقود - إصدار 2.19",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1476d4",
+  "icons": [
+    {
+      "src": "proton-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "proton-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "proton-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

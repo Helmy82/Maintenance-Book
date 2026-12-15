@@ -1,0 +1,194 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1476d4"><link rel="manifest" href="manifest.webmanifest?v=9"><link rel="icon" type="image/png" href="proton-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>دفتر سيارتي</title>
+<style>
+:root{--ink:#20324b;--blue:#147bd1;--line:#dce8f6}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#eaf5ff,#f8f5ff 55%,#edfbf6);font-family:Tahoma,Arial;color:var(--ink)}header{background:linear-gradient(115deg,#0867c5,#159bda 65%,#ffc64a);color:white;padding:22px 16px;border-radius:0 0 28px 28px}.wrap{max-width:1050px;margin:auto;padding:0 14px 28px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:26px;margin:0 0 5px}.sub{font-size:13px}select,input,textarea{font:inherit;padding:11px;border:1px solid #dce6f2;border-radius:11px;background:#fbfdff;color:var(--ink);width:100%}.carselect{width:auto;background:#ffffff25;color:white}nav{display:flex;gap:8px;overflow:auto;padding:13px 0}button,.btn{border:0;border-radius:12px;padding:10px 14px;background:white;color:var(--ink);font-weight:bold;box-shadow:0 3px 12px #284b7215;cursor:pointer;white-space:nowrap}nav button.active,.primary{background:var(--blue);color:white}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}.card{grid-column:span 12;background:white;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 7px 22px #284b7210}.half{grid-column:span 6}.third{grid-column:span 4}h2{font-size:18px;margin:0 0 13px}.muted{color:#718096;font-size:13px}.stat{font-size:25px;font-weight:bold;margin-top:7px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{min-width:140px}.field label{display:block;font-size:12px;color:#718096;margin-bottom:6px}.wide{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.section-icons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0 18px}.section-icon{border:1px solid #dce9f7;border-radius:21px;padding:14px 8px;background:linear-gradient(145deg,#fff,#eaf4ff);box-shadow:0 9px 20px #4776a52b,inset 0 2px 3px white;min-height:140px;text-align:center;white-space:normal}.section-icon .art{display:block;font-size:52px;filter:drop-shadow(0 7px 4px #284b7240)}.section-icon b{display:block;margin-top:8px}.section-icon:nth-child(6n+1){background:linear-gradient(145deg,#e4f4ff,#a4d4ff)}.section-icon:nth-child(6n+2){background:linear-gradient(145deg,#e4fff3,#9de3c2)}.section-icon:nth-child(6n+3){background:linear-gradient(145deg,#fff1dc,#ffd18b)}.section-icon:nth-child(6n+4){background:linear-gradient(145deg,#f1e6ff,#c5a5f5)}.section-icon:nth-child(6n+5){background:linear-gradient(145deg,#e0f8ff,#8bd7e9)}.section-icon:nth-child(6n){background:linear-gradient(145deg,#fff0f2,#ffb8c4)}.notice{background:#fff7e6;color:#8a6424;padding:12px;border-radius:13px;font-size:13px;margin-bottom:13px}.carrow{display:flex;gap:12px;align-items:center;background:#eef7ff;border-radius:15px;padding:12px;margin:10px 0}.carrow span{font-size:42px}.empty{text-align:center;color:#718096;padding:20px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:right;padding:9px;border-bottom:1px solid var(--line)}th{background:#f7faff;color:#718096}footer{text-align:center;color:#8290a3;font-size:12px;padding:22px}@media(max-width:650px){.half,.third{grid-column:span 12}.formgrid{grid-template-columns:1fr}.section-icons{grid-template-columns:repeat(2,1fr);gap:10px}.section-icon{min-height:122px}.section-icon .art{font-size:46px}}
+
+.vehicle-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;margin:8px auto;max-width:720px;height:calc(100svh - 132px)}
+.vehicle-card{border:1px solid #d5e5f5;border-radius:22px;padding:9px 12px;background:linear-gradient(145deg,#fff,#e9f5ff);box-shadow:0 12px 28px #315b8526;cursor:pointer;text-align:center;white-space:normal;transition:transform .18s;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.vehicle-card:active{transform:scale(.98)}
+.vehicle-card.saga{background:linear-gradient(145deg,#fff,#fff0f1)}
+.vehicle-art{display:block;width:100%;max-width:360px;height:150px;margin:auto;filter:drop-shadow(0 9px 7px #29415b35)}
+.vehicle-photo{object-fit:contain;filter:none;mix-blend-mode:multiply;height:auto;max-height:calc(100% - 42px);min-height:0;flex:1;width:100%;max-width:100%}
+.carrow img.thumb{width:84px;height:56px;object-fit:cover;border-radius:12px;flex:none}
+.vehicle-card strong{display:block;font-size:20px;margin:9px 0 5px}
+.vehicle-card small{color:#6b7d92}
+.car-dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}
+.backbtn{background:#e8f2ff;color:#176cba}
+#carSelect{display:none!important}
+@media(max-width:650px){.vehicle-grid{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr));height:calc(100svh - 132px);gap:7px;margin:7px auto}.vehicle-art{height:auto}.vehicle-card strong{font-size:17px;margin:5px 0 2px}.vehicle-card small{font-size:10px}}
+
+/* Realistic icon tiles and RTL calendar */
+.brand-car svg{width:30px;height:30px;vertical-align:middle;stroke:white;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-left:5px}.section-icon .art{height:58px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 5px 4px #29415b35)}
+.section-icon .art svg{width:54px;height:54px;stroke:#174e83;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.date-input{direction:ltr;text-align:right;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%231476d4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E") no-repeat 10px center;background-size:20px;padding-left:38px;cursor:pointer}
+.calendar-pop{position:fixed;z-index:9999;inset:0;background:#14283d66;display:flex;align-items:center;justify-content:center;padding:18px}
+.calendar-box{width:min(340px,100%);background:white;border-radius:20px;padding:16px;box-shadow:0 18px 55px #102b4b55;direction:rtl}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.calendar-head button{background:#edf5ff;color:#176cba;padding:8px 12px}
+.calendar-month{font-weight:bold;text-align:center;flex:1}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.calendar-grid span{font-size:12px;color:#738399;padding:7px 0}
+.calendar-grid button{padding:9px 0;border-radius:10px;box-shadow:none;background:#f3f7fc}
+.calendar-grid button.today{outline:2px solid #7bb8ee}
+.calendar-grid button.selected{background:#147bd1;color:white}
+.calendar-foot{display:flex;justify-content:space-between;margin-top:12px}
+.type-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;margin:7px 0;background:#f9fcff}
+.type-row button{color:#a43b46;background:#fff0f1}
+#typeForm input{flex:1;min-width:120px}
+@media(max-width:650px){.calendar-box{padding:13px}.calendar-grid button{padding:10px 0}}
+
+/* Fixed colorful bottom navigation for every vehicle screen */
+.bottom-nav{display:none;position:fixed;z-index:1000;bottom:0;left:0;right:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid #dce8f6;box-shadow:0 -8px 28px #203b5a20;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.bottom-nav.visible{display:grid}.bottom-nav button{padding:7px 2px 5px;border-radius:14px;background:transparent;box-shadow:none;color:#718096;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;font-size:10px}.bottom-nav button .nav-ico{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:#edf4fb}.bottom-nav button svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}.bottom-nav button.active{color:#126fc1;background:#eef7ff}.bottom-nav button.active .nav-ico{background:linear-gradient(145deg,#d8edff,#a9d5ff);box-shadow:0 4px 10px #147bd133}
+.more-menu{display:none;position:fixed;z-index:1001;bottom:calc(76px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:520px;margin:auto;padding:12px;background:#fff;border:1px solid #dce8f6;border-radius:20px;box-shadow:0 12px 40px #203b5a30;grid-template-columns:repeat(3,1fr);gap:8px}.more-menu.visible{display:grid}.more-menu button{white-space:normal;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 6px;background:#f3f8fd;color:#28435f;font-size:12px}.more-menu button svg{width:20px;height:20px;stroke:#1678bd;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}body.has-bottom-nav main.wrap{padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+/* Compact home banner, cards and colorful navigation */
+header{padding:8px 12px;border-radius:0 0 14px 14px}
+header .wrap{padding-top:0;padding-bottom:0}
+header h1{font-size:19px;margin:0;line-height:1.2}
+header .sub{font-size:10px;line-height:1.2;margin-top:2px}
+.brand-car{font-size:17px}
+.vehicle-grid{gap:12px;margin:14px 0 10px}
+.vehicle-card{padding:12px;border-radius:20px}
+.bottom-nav{padding:5px 8px calc(5px + env(safe-area-inset-bottom));gap:2px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.bottom-nav button{padding:4px 1px 3px;gap:2px;font-size:9px;transition:transform .16s ease,color .16s ease;background:transparent}
+.bottom-nav button .nav-ico{width:28px;height:28px;border-radius:10px;transition:transform .16s ease,box-shadow .16s ease}
+.bottom-nav button svg{width:18px;height:18px}
+.bottom-nav button:nth-child(1) .nav-ico{background:linear-gradient(145deg,#39a9ff,#0873d1);color:#fff}
+.bottom-nav button:nth-child(2) .nav-ico{background:linear-gradient(145deg,#39d99a,#07965a);color:#fff}
+.bottom-nav button:nth-child(3) .nav-ico{background:linear-gradient(145deg,#ffc45b,#ed8500);color:#fff}
+.bottom-nav button:nth-child(4) .nav-ico{background:linear-gradient(145deg,#bd83ff,#7738c9);color:#fff}
+.bottom-nav button.active .nav-ico{box-shadow:0 3px 9px #203b5a25}
+.bottom-nav button:active{transform:scale(1.5);z-index:2}
+.bottom-nav button:active .nav-ico,.bottom-nav button.active .nav-ico{border-radius:50%;transform:scale(1.08);box-shadow:0 5px 14px #203b5a35;outline:2px solid #ffffff;outline-offset:1px}
+.more-menu{bottom:calc(56px + env(safe-area-inset-bottom))}
+body.has-bottom-nav main.wrap{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+@media(max-width:650px){
+ header{padding:5px 10px;border-radius:0 0 11px 11px}
+ header h1{font-size:16px;line-height:1.15}
+ header .sub{font-size:9px;line-height:1.15;margin-top:1px}
+ .brand-car{font-size:15px}
+ main.wrap{padding-left:10px;padding-right:10px}
+ #home .vehicle-grid{grid-template-columns:minmax(0,1fr);gap:6px;margin:5px 0 4px}
+ #home .vehicle-card{padding:6px 9px;border-radius:17px;min-width:0;display:flex;flex-direction:column;align-items:center}
+ #home .vehicle-photo{height:clamp(145px,37vw,170px);width:100%;max-width:370px;object-fit:contain;display:block}
+ #home .vehicle-card strong{font-size:clamp(15px,4vw,18px);margin:3px 0 1px;line-height:1.2}
+ #home .vehicle-card small{font-size:10px;line-height:1.25;display:block}
+ #home .notice{font-size:10px;padding:6px 9px;margin:5px 0}
+ .bottom-nav{padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+ .bottom-nav button{font-size:8px}
+ .bottom-nav button .nav-ico{width:27px;height:27px;border-radius:50%}
+ .bottom-nav button svg{width:16px;height:16px}
+}
+@media(min-width:900px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100% - 30px));border:1px solid #dce8f6;border-bottom:0;border-radius:16px 16px 0 0}}
+
+/* Compact vehicle dashboard: fit the overview on one phone screen */
+@media(max-width:650px){
+ #carhome .car-dashboard-head{margin:5px 0 7px;gap:6px}
+ #carhome .car-dashboard-head .muted{font-size:11px;line-height:1.2}
+ #carhome .car-dashboard-head h2{font-size:17px;margin:2px 0!important;line-height:1.2}
+ #carhome .grid{gap:7px}
+ #carhome .grid > .card{padding:9px 10px;border-radius:15px;min-width:0}
+ #carhome .grid > .card:nth-child(1){grid-column:span 12}
+ #carhome .grid > .card:nth-child(2),
+ #carhome .grid > .card:nth-child(3),
+ #carhome .grid > .card:nth-child(4){grid-column:span 4}
+ #carhome .grid > .card:nth-child(5),
+ #carhome .grid > .card:nth-child(6){grid-column:span 6}
+ #carhome .muted{font-size:clamp(9px,2.7vw,11px);line-height:1.3}
+ #carhome .stat{font-size:clamp(16px,5vw,21px);margin-top:3px;line-height:1.2}
+ #carhome .grid > .card h2{font-size:13px;margin:0 0 5px;line-height:1.25}
+ #carhome .empty{padding:7px 3px;font-size:10px;line-height:1.3}
+ #carhome .grid > .card:nth-child(n+5){min-height:78px}
+ body.has-bottom-nav main.wrap{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+}
+
+/* Seven-section dock: compact, circular and tactile */
+.bottom-nav{grid-template-columns:repeat(7,minmax(0,1fr));gap:0;padding:5px 3px calc(5px + env(safe-area-inset-bottom));align-items:center;overflow:visible}
+.bottom-nav button{padding:3px 0 2px;gap:3px;font-size:8px;min-width:0;overflow:visible;transition:color .18s ease}
+.bottom-nav button .nav-ico{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,filter .22s ease;background:linear-gradient(145deg,#dceeff,#a9d5ff);color:#fff;box-shadow:0 3px 8px #203b5a25}
+.bottom-nav button svg{width:17px;height:17px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bottom-nav button:nth-child(1) .nav-ico{background:linear-gradient(145deg,#ff9a76,#f05b65)}
+.bottom-nav button:nth-child(2) .nav-ico{background:linear-gradient(145deg,#48b8ff,#126fd0)}
+.bottom-nav button:nth-child(3) .nav-ico{background:linear-gradient(145deg,#48d9aa,#07966c)}
+.bottom-nav button:nth-child(4) .nav-ico{background:linear-gradient(145deg,#b995ff,#7547d7)}
+.bottom-nav button:nth-child(5) .nav-ico{background:linear-gradient(145deg,#ffc96a,#ee8b16)}
+.bottom-nav button:nth-child(6) .nav-ico{background:linear-gradient(145deg,#52d5df,#168cae)}
+.bottom-nav button:nth-child(7) .nav-ico{background:linear-gradient(145deg,#ff91bf,#d64d91)}
+.bottom-nav button.active{background:transparent;color:#174c7c}
+.bottom-nav button.active .nav-ico{outline:2px solid #fff;outline-offset:2px;box-shadow:0 4px 12px #203b5a38;filter:saturate(1.15)}
+.bottom-nav button:active .nav-ico{transform:scale(1.5);border-radius:50%;box-shadow:0 8px 20px #17365355;z-index:3}
+.bottom-nav button:active{transform:none;background:transparent;z-index:4}
+body.has-bottom-nav main.wrap{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+@media(max-width:380px){.bottom-nav button{font-size:7px}.bottom-nav button .nav-ico{width:28px;height:28px}.bottom-nav button svg{width:16px;height:16px}}
+@media(max-width:650px){#home{min-height:calc(100svh - 62px)}body.has-bottom-nav #home{min-height:calc(100svh - 126px)}#home .notice{padding:5px 8px;font-size:9px;margin:0}}
+</style></head><body>
+<header><div class="wrap top"><div><h1><span data-icon="car" class="brand-car"></span> دفتر سيارتي</h1><div class="sub">تابع الصيانة والوقود لكل سيارة في سجل مستقل</div></div></div></header>
+<main class="wrap">
+<section id="home" class="page">
+<div class="vehicle-grid">
+<button class="vehicle-card" data-car="persona">
+<img class="vehicle-art vehicle-photo" src="persona-2011.jpg"  alt="بروتون برسونا 2011" loading="lazy">
+<strong>بروتون برسونا 2011</strong><small>اضغط لفتح ملف وصيانة عربيتك</small>
+</button>
+<button class="vehicle-card saga" data-car="saga">
+<img class="vehicle-art vehicle-photo" src="saga-2025.jpg"  alt="بروتون ساجا 2025" loading="lazy">
+<strong>بروتون ساجا 2025</strong><small>اضغط لفتح ملف وصيانة عربية سارة</small>
+</button>
+</div>
+<div class="notice">بيانات الصيانة والوقود محفوظة لكل سيارة بشكل منفصل.</div>
+</section>
+<section id="carhome" class="page hidden">
+<div class="car-dashboard-head"><div><div class="muted">ملف السيارة المختارة</div><h2 id="homeCarName" style="margin:5px 0"></h2></div></div><div class="grid"><div class="card half"><div class="muted">إجمالي تكاليف الصيانة والوقود</div><div class="stat" id="total">0 جنيه</div></div><div class="card third"><div class="muted">عمليات الصيانة</div><div class="stat" id="mCount">0</div></div><div class="card third"><div class="muted">مرات التزود بالوقود</div><div class="stat" id="fCount">0</div></div><div class="card third"><div class="muted">التنبيهات</div><div class="stat" id="rCount">0</div></div><div class="card half"><h2>الصيانة القادمة</h2><div id="upcoming" class="empty"></div></div><div class="card half"><h2>آخر الأنشطة</h2><div id="recent" class="empty"></div></div></div></section>
+
+<section id="maintenance" class="page hidden"><div class="card"><h2>خدمات الصيانة</h2><p class="muted">سجّل أي صيانة أو إصلاح. لا توجد صفحة قطع غيار أو مراكز صيانة مستقلة.</p><form id="maintForm"><div class="formgrid"><div class="field"><label>نوع الصيانة / العمل المنفذ</label><select name="part" id="maintTypeSelect" required><option value="">اختر نوع الصيانة</option></select></div><div class="field"><label>التفاصيل أو الماركة</label><input name="brand"></div><div class="field"><label>التاريخ</label><input name="date" type="text" class="date-input" data-date-input readonly required placeholder="يوم/شهر/سنة"></div><div class="field"><label>قراءة العداد اختيارية</label><input name="odo" type="number"></div><div class="field"><label>التكلفة بالجنيه</label><input name="cost" type="number" min="0" step=".01"></div><div class="field"><label>تذكير قادم بالتاريخ</label><input name="nextDate" type="text" class="date-input" data-date-input readonly placeholder="يوم/شهر/سنة"></div><div class="field"><label>تذكير قادم بالعداد</label><input name="nextOdo" type="number"></div><div class="field wide"><label>ملاحظات</label><textarea name="notes"></textarea></div></div><div class="actions"><button class="primary">حفظ الصيانة</button><button type="reset">مسح الحقول</button></div></form></div></section>
+<section id="maint-log" class="page hidden"><div class="card"><h2>سجل الصيانة</h2><div id="maintenanceList"></div></div></section>
+<section id="fuel" class="page hidden"><div class="card"><h2>تسجيل تعبئة وقود</h2><form id="fuelForm"><div class="formgrid"><div class="field"><label>التاريخ</label><input name="date" type="text" class="date-input" data-date-input readonly required placeholder="يوم/شهر/سنة"></div><div class="field"><label>قراءة العداد اختيارية</label><input name="odo" type="number"></div><div class="field"><label>كمية الوقود باللتر</label><input name="liters" type="number" min="0" step=".01" required></div><div class="field"><label>إجمالي المبلغ بالجنيه</label><input name="cost" type="number" min="0" step=".01" required></div><div class="field"><label>سعر اللتر</label><input name="price" type="number" min="0" step=".01"></div><div class="field"><label>محطة الوقود</label><input name="station"></div><div class="field wide"><label>ملاحظات</label><textarea name="notes"></textarea></div></div><div class="actions"><button class="primary">حفظ التعبئة</button></div></form><h2 style="margin-top:20px">عمليات الوقود</h2><div id="fuelList"></div></div></section>
+
+
+<section id="reminders" class="page hidden"><div class="card"><h2>التنبيهات والصيانة القادمة</h2><div id="reminderList" class="empty"></div></div></section>
+<section id="admin" class="page hidden"><div class="card"><h2>إدارة التطبيق</h2><p class="muted">إدارة قائمة أعمال الصيانة التي تظهر عند تسجيل عملية جديدة. الإضافات محفوظة على هذا الجهاز وتدخل ضمن النسخة الاحتياطية.</p><form id="typeForm" class="actions"><input id="newMaintType" placeholder="اكتب نوع صيانة جديد" required><button class="primary">إضافة للقائمة</button></form><div id="typeList" style="margin-top:14px"></div></div><div class="card"><h2>إدارة البيانات والنسخ الاحتياطي</h2><p class="muted">يمكنك تنزيل نسخة احتياطية أو استعادة بياناتك من ملف سابق.</p><div class="actions"><button class="primary" id="backup">تنزيل نسخة احتياطية</button><label class="btn" for="restoreFile">استعادة نسخة احتياطية</label><input id="restoreFile" type="file" accept="application/json" class="hidden"></div></div></section>
+<footer>دفتر سيارتي · بياناتك محفوظة على جهازك</footer></main>
+<nav id="vehicleNav" class="bottom-nav" aria-label="التنقل بين أقسام السيارة">
+<button type="button" data-dest="home"><span class="nav-ico"><span data-icon="car"></span></span><span>السيارات</span></button>
+<button type="button" data-dest="carhome"><span class="nav-ico"><span data-icon="home"></span></span><span>الرئيسية</span></button>
+<button type="button" data-dest="maintenance"><span class="nav-ico"><span data-icon="tools"></span></span><span>الصيانة</span></button>
+<button type="button" data-dest="maint-log"><span class="nav-ico"><span data-icon="clipboard"></span></span><span>السجل</span></button>
+<button type="button" data-dest="fuel"><span class="nav-ico"><span data-icon="fuel"></span></span><span>الوقود</span></button>
+<button type="button" data-dest="reminders"><span class="nav-ico"><span data-icon="bell"></span></span><span>التنبيهات</span></button>
+<button type="button" data-dest="admin"><span class="nav-ico"><span data-icon="settings"></span></span><span>الإدارة</span></button>
+</nav>
+<script>
+const labels={persona:"بروتون برسونا 2011",saga:"بروتون ساجا 2025"},blank=()=>({cars:{persona:{odo:""},saga:{odo:""}},maintenance:[],fuel:[],expenses:[]});
+let db;try{db=JSON.parse(localStorage.getItem("daftarSayarti")||"null")||blank()}catch(e){db=blank()}db.cars||=blank().cars;db.cars.persona||={odo:""};db.cars.saga||={odo:""};db.maintenance||=[];db.fuel||=[];db.expenses||=[];db.maintenanceTypes||=["تغيير زيت المحرك","تغيير فلتر الزيت","تغيير فلتر الهواء","تغيير فلتر البنزين","تغيير فلتر التكييف","تغيير تيل الفرامل","تغيير طنابير الفرامل","تغيير الإطارات","ترصيص وضبط زوايا","تغيير البطارية","صيانة التكييف","تغيير سير المجموعة","تغيير سير الكاتينة","تغيير مياه التبريد","فحص العفشة","إصلاح كهرباء","إصلاح ميكانيكا","غسيل السيارة","أخرى"];
+let car="persona";const $=id=>document.getElementById(id),money=n=>(Number(n)||0).toLocaleString("ar-EG")+" جنيه";
+function save(){localStorage.setItem("daftarSayarti",JSON.stringify(db));render()}function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function obj(f){let o=Object.fromEntries(new FormData(f).entries());for(let k of ["date","nextDate"])if(o[k]&&/^\d{2}\/\d{2}\/\d{4}$/.test(o[k])){let [d,m,y]=o[k].split("/");o[k]=`${y}-${m}-${d}`}return o}
+function fmtDate(v){if(!v)return "";let m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`${m[3]}/${m[2]}/${m[1]}`:v}
+function fillMaintenanceTypes(){let sel=$("maintTypeSelect");if(sel)sel.innerHTML='<option value="">اختر نوع الصيانة</option>'+db.maintenanceTypes.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");let list=$("typeList");if(list)list.innerHTML=db.maintenanceTypes.map((x,i)=>`<div class="type-row"><span>${esc(x)}</span><button type="button" onclick="removeMaintType(${i})">حذف</button></div>`).join("")||'<div class="empty">القائمة فارغة</div>'}
+function removeMaintType(i){if(confirm("حذف نوع الصيانة من القائمة؟")){db.maintenanceTypes.splice(i,1);save();fillMaintenanceTypes()}}
+function add(type,x){x.id=Date.now()+Math.random();x.car=car;db[type].push(x);save()}function del(type,id){if(confirm("حذف هذا السجل؟")){db[type]=db[type].filter(x=>String(x.id)!==String(id));save()}}
+function table(items,cols,type){if(!items.length)return '<div class="empty">لا توجد بيانات مسجلة.</div>';return `<div class="tablewrap"><table><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join("")}<th>إجراء</th></tr></thead><tbody>${items.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(x=>`<tr>${cols.map(c=>`<td>${esc(c[0]==="date"?fmtDate(x[c[0]]):x[c[0]]||"")}</td>`).join("")}<td><button onclick="del('${type}','${x.id}')">حذف</button></td></tr>`).join("")}</tbody></table></div>`}
+let vehicleChosen=false;
+function openPage(p){if(!document.getElementById(p)){p="carhome"}document.querySelectorAll(".page").forEach(s=>s.classList.toggle("hidden",s.id!==p));let showNav=vehicleChosen && p!=="home";$("vehicleNav").classList.toggle("visible",showNav);document.body.classList.toggle("has-bottom-nav",showNav);document.querySelectorAll("#vehicleNav [data-dest]").forEach(b=>b.classList.toggle("active",b.dataset.dest===p));window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("#vehicleNav [data-dest]").forEach(b=>b.onclick=()=>openPage(b.dataset.dest));
+function render(){fillMaintenanceTypes();let ms=db.maintenance.filter(x=>x.car===car),fs=db.fuel.filter(x=>x.car===car),total=[...ms,...fs].reduce((a,x)=>a+(+x.cost||0),0),rem=ms.filter(x=>x.nextDate||x.nextOdo);$("homeCarName").textContent=labels[car];$("total").textContent=money(total);$("mCount").textContent=ms.length;$("fCount").textContent=fs.length;$("rCount").textContent=rem.length;
+$("maintenanceList").innerHTML=table(ms,[["date","التاريخ"],["part","نوع الصيانة"],["brand","التفاصيل"],["odo","العداد"],["cost","التكلفة"]],"maintenance");$("fuelList").innerHTML=table(fs,[["date","التاريخ"],["liters","اللترات"],["cost","المبلغ"],["odo","العداد"],["station","المحطة"]],"fuel");
+let all=[...ms.map(x=>({...x,k:"صيانة",t:x.part})),...fs.map(x=>({...x,k:"وقود",t:"تعبئة وقود"}))].sort((a,b)=>(b.date||"").localeCompare(a.date||""));$("recent").innerHTML=all.length?all.slice(0,4).map(x=>`<p>${esc(fmtDate(x.date))} · ${esc(x.k)} · ${esc(x.t)} · ${money(x.cost)}</p>`).join(""):"لا توجد عمليات مسجلة.";$("reminderList").innerHTML=rem.length?rem.map(x=>`<p>🔔 ${esc(x.part)} · ${esc(fmtDate(x.nextDate||""))} ${x.nextOdo?"· "+esc(x.nextOdo)+" كم":""}</p>`).join(""):"لا توجد تنبيهات مسجلة.";$("upcoming").innerHTML=rem.slice(0,3).map(x=>`<p>🔔 ${esc(x.part)} ${esc(fmtDate(x.nextDate||""))}</p>`).join("")||"لا توجد صيانة مجدولة.";
+}
+document.querySelectorAll("[data-car]").forEach(b=>b.onclick=()=>{car=b.dataset.car;vehicleChosen=true;render();openPage("carhome")});
+$("maintForm").onsubmit=e=>{e.preventDefault();add("maintenance",obj(e.target));e.target.reset();alert("تم حفظ الصيانة")};$("fuelForm").onsubmit=e=>{e.preventDefault();add("fuel",obj(e.target));e.target.reset();alert("تم حفظ التعبئة")};
+$("backup").onclick=()=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));a.download="daftar-sayarti-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("restoreFile").onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!d.cars||!Array.isArray(d.maintenance)||!Array.isArray(d.fuel))throw 0;d.expenses||=[];db=d;save();alert("تمت الاستعادة")}catch(_){alert("ملف النسخة غير صالح")}};
+
+$("vehicleNav").classList.remove("visible");document.body.classList.remove("has-bottom-nav");
+render();
+// Custom RTL month calendar. Dates are shown DD/MM/YYYY and stored as ISO dates.
+let calTarget=null,calMonth=new Date();
+function isoToDate(v){if(!v)return null;let m=v.match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function openCalendar(input){calTarget=input;let d=isoToDate(input.value)||new Date();calMonth=new Date(d.getFullYear(),d.getMonth(),1);drawCalendar()}
+function drawCalendar(){let old=$("calendarPopup");if(old)old.remove();let y=calMonth.getFullYear(),m=calMonth.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),selected=isoToDate(calTarget.value),today=new Date();let names=["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];let cells=names.map(n=>`<span>${n}</span>`).join("");for(let i=0;i<first;i++)cells+='<i></i>';for(let d=1;d<=days;d++){let cls=[];if(selected&&selected.getFullYear()===y&&selected.getMonth()===m&&selected.getDate()===d)cls.push("selected");if(today.getFullYear()===y&&today.getMonth()===m&&today.getDate()===d)cls.push("today");cells+=`<button type="button" class="${cls.join(" ")}" data-day="${d}">${d}</button>`}let pop=document.createElement("div");pop.id="calendarPopup";pop.className="calendar-pop";pop.innerHTML=`<div class="calendar-box"><div class="calendar-head"><button type="button" id="calPrev">‹</button><div class="calendar-month">${calMonth.toLocaleDateString("ar-EG",{month:"long",year:"numeric"})}</div><button type="button" id="calNext">›</button></div><div class="calendar-grid">${cells}</div><div class="calendar-foot"><button type="button" id="calToday">اليوم</button><button type="button" id="calClose">إغلاق</button></div></div>`;document.body.appendChild(pop);pop.addEventListener("click",e=>{if(e.target===pop)pop.remove()});$("calPrev").onclick=()=>{calMonth.setMonth(calMonth.getMonth()-1);drawCalendar()};$("calNext").onclick=()=>{calMonth.setMonth(calMonth.getMonth()+1);drawCalendar()};$("calClose").onclick=()=>pop.remove();$("calToday").onclick=()=>chooseCalendarDay(today.getDate(),today.getFullYear(),today.getMonth());pop.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>chooseCalendarDay(+b.dataset.day,y,m))}
+function chooseCalendarDay(d,y,m){calTarget.value=`${String(d).padStart(2,"0")}/${String(m+1).padStart(2,"0")}/${y}`;$("calendarPopup")?.remove();calTarget.dispatchEvent(new Event("change",{bubbles:true}))}
+document.addEventListener("click",e=>{let input=e.target.closest("[data-date-input]");if(input){openCalendar(input)}});
+const iconPaths={home:'<path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',car:'<path d="M3 14l2-6h14l2 6v5h-3v-2H6v2H3z"/><path d="M5 8l2-4h10l2 4M3 14h18M7 14h.01M17 14h.01"/>',tools:'<path d="M14 7a5 5 0 0 0-6-6l3 3-3 3-3-3a5 5 0 0 0 6 6l8 8a2 2 0 0 0 3-3z"/><path d="M4 20l5-5"/>',fuel:'<path d="M5 21V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17z"/><path d="M5 7h12M8 5h6M17 8h2l2 3v7a2 2 0 0 1-4 0v-5"/>',clipboard:'<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M8 10h8M8 14h8M8 18h5"/>',chart:'<path d="M4 20V4M4 20h17M8 16v-5h3v5M14 16V7h3v9"/>',bell:'<path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M16 14h2"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M19 13.5l2 1.5-2 3-2.4-1a8 8 0 0 1-2 1.2L14 21h-4l-.6-2.8a8 8 0 0 1-2-1.2L5 18l-2-3 2-1.5a8 8 0 0 1 0-2L3 10l2-3 2.4 1a8 8 0 0 1 2-1.2L10 4h4l.6 2.8a8 8 0 0 1 2 1.2L19 7l2 3-2 1.5a8 8 0 0 1 0 2z"/>'};
+document.querySelectorAll("[data-icon]").forEach(el=>{let k=el.dataset.icon;el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${iconPaths[k]||iconPaths.car}</svg>`});
+$("typeForm").onsubmit=e=>{e.preventDefault();let v=$("newMaintType").value.trim();if(v&&!db.maintenanceTypes.includes(v)){db.maintenanceTypes.push(v);save();$("newMaintType").value="";fillMaintenanceTypes()}};
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
