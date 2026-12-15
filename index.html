@@ -167,7 +167,7 @@ function removeMaintType(i){if(confirm("حذف نوع الصيانة من الق
 function add(type,x){x.id=Date.now()+Math.random();x.car=car;db[type].push(x);save()}function del(type,id){if(confirm("حذف هذا السجل؟")){db[type]=db[type].filter(x=>String(x.id)!==String(id));save()}}
 function table(items,cols,type){if(!items.length)return '<div class="empty">لا توجد بيانات مسجلة.</div>';return `<div class="tablewrap"><table><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join("")}<th>إجراء</th></tr></thead><tbody>${items.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(x=>`<tr>${cols.map(c=>`<td>${esc(c[0]==="date"?fmtDate(x[c[0]]):x[c[0]]||"")}</td>`).join("")}<td><button onclick="del('${type}','${x.id}')">حذف</button></td></tr>`).join("")}</tbody></table></div>`}
 let vehicleChosen=false;
-function openPage(p){if(!document.getElementById(p)){p="carhome"}document.querySelectorAll(".page").forEach(s=>s.classList.toggle("hidden",s.id!==p));let showNav=vehicleChosen;$("vehicleNav").classList.toggle("visible",showNav);document.body.classList.toggle("has-bottom-nav",showNav);document.querySelectorAll("#vehicleNav [data-dest]").forEach(b=>b.classList.toggle("active",b.dataset.dest===p));window.scrollTo({top:0,behavior:"smooth"})}
+function openPage(p){if(!document.getElementById(p)){p="carhome"}document.querySelectorAll(".page").forEach(s=>s.classList.toggle("hidden",s.id!==p));let showNav=vehicleChosen && p!=="home";$("vehicleNav").classList.toggle("visible",showNav);document.body.classList.toggle("has-bottom-nav",showNav);document.querySelectorAll("#vehicleNav [data-dest]").forEach(b=>b.classList.toggle("active",b.dataset.dest===p));window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("#vehicleNav [data-dest]").forEach(b=>b.onclick=()=>openPage(b.dataset.dest));
 function render(){fillMaintenanceTypes();let ms=db.maintenance.filter(x=>x.car===car),fs=db.fuel.filter(x=>x.car===car),total=[...ms,...fs].reduce((a,x)=>a+(+x.cost||0),0),rem=ms.filter(x=>x.nextDate||x.nextOdo);$("homeCarName").textContent=labels[car];$("total").textContent=money(total);$("mCount").textContent=ms.length;$("fCount").textContent=fs.length;$("rCount").textContent=rem.length;
 $("maintenanceList").innerHTML=table(ms,[["date","التاريخ"],["part","نوع الصيانة"],["brand","التفاصيل"],["odo","العداد"],["cost","التكلفة"]],"maintenance");$("fuelList").innerHTML=table(fs,[["date","التاريخ"],["liters","اللترات"],["cost","المبلغ"],["odo","العداد"],["station","المحطة"]],"fuel");
@@ -178,6 +178,7 @@ $("maintForm").onsubmit=e=>{e.preventDefault();add("maintenance",obj(e.target));
 $("backup").onclick=()=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));a.download="daftar-sayarti-backup.json";a.click();URL.revokeObjectURL(a.href)};
 $("restoreFile").onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!d.cars||!Array.isArray(d.maintenance)||!Array.isArray(d.fuel))throw 0;d.expenses||=[];db=d;save();alert("تمت الاستعادة")}catch(_){alert("ملف النسخة غير صالح")}};
 
+$("vehicleNav").classList.remove("visible");document.body.classList.remove("has-bottom-nav");
 render();
 // Custom RTL month calendar. Dates are shown DD/MM/YYYY and stored as ISO dates.
 let calTarget=null,calMonth=new Date();
